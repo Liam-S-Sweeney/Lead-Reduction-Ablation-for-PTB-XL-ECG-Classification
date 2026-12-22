@@ -9,12 +9,12 @@ accurate prediction.
 
 Two findings:
 
-- **The second lead matters more than the other ten combined.** Going from lead I alone to
-  leads I + II gains 0.061 macro AUC; going from I + II to the full twelve gains 0.029.
+- **Given lead I, adding II gained more than then adding all the chest leads.** Going from lead
+  I alone to leads I + II gains 0.061 macro AUC; going from I + II to the full twelve gains 0.029.
 - **Four of the six limb leads are free.** Leads III, aVR, aVL and aVF are linear combinations
   of I and II, so a six-lead limb recording contains no more information than a two-lead one.
   The model scores all rank-2 limb configurations near identically (within 0.001 of each other)
-  confirming that the network is sensitive to information content and indifferent to how that
+  confirming that this network is sensitive to information content and indifferent to how that
   information is presented.
 
 All numbers below are from PTB-XL fold 10, held out and evaluated once after all
@@ -46,7 +46,7 @@ differences above ~0.002 exceed seed-to-seed variation, though see Limitations o
 The twelve-lead baseline of 0.9198 is within 0.01 of the 0.92–0.93 reported for substantially deeper 
 architectures in the PTB-XL benchmark (Strodthoff et al., 2021), which also uses 100 Hz recordings.
 
-A single-lead recording retains 90% of the twelve-lead macro AUC, but the macro figure is
+A single-lead recording retains 79% of the twelve-lead macro AUC, but the macro figure is
 misleading (see the per-class results below).
 
 ### The rank-2 result
@@ -105,7 +105,8 @@ held constant:
 
 `lateral` is the strongest three-lead subset and outperforms the full six-lead precordial set
 (0.9014 vs 0.8952) with half the channels. It is the only set spanning both the frontal plane
-(I, aVL) and the horizontal plane (V5); spatial diversity appears to matter more than lead count.
+(I, aVL) and the horizontal plane (V5) encapsulating the whole limb plane; spatial diversity 
+appears to matter more than lead count.
 
 The hypertrophy results are consistent with clinical practice: HYP average precision holds near
 0.61-0.67 for sets containing V5, versus 0.45–0.54 for limb-only and right-precordial sets.
